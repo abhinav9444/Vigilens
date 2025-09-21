@@ -14,8 +14,8 @@ const firaCode = Fira_Code({
 });
 
 export const metadata: Metadata = {
-  title: 'Police Intelligence Dashboard',
-  description: 'AI-Powered News Analysis for Law Enforcement',
+  title: 'VigiLens',
+  description: 'AI-Powered Intelligence Analysis',
 };
 
 export default function RootLayout({

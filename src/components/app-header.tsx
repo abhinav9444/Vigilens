@@ -11,6 +11,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import type { Dispatch, SetStateAction } from 'react';
+import { newsArticles } from '@/lib/news-data';
 
 type AppHeaderProps = {
   searchQuery: string;
@@ -39,11 +40,8 @@ export default function AppHeader({
         <div className="flex-shrink-0">
           <a href="/" className="flex items-center space-x-2">
             <Icons.logo className="h-6 w-6 text-primary" />
-            <span className="hidden font-bold sm:inline-block font-code">
-              P.I.D.
-            </span>
-            <span className="hidden font-semibold lg:inline-block">
-              Police Intelligence Dashboard
+            <span className="font-bold sm:inline-block font-code">
+              VigiLens
             </span>
           </a>
         </div>
@@ -129,7 +127,7 @@ export default function AppHeader({
             <SelectContent>
               <SelectItem value="all">All Regions</SelectItem>
               {regions
-                .filter(region => filters.country ? region in newsArticles.find(a => a.location.country === filters.country)!.location : true) 
+                .filter(region => filters.country ? newsArticles.find(a => a.location.country === filters.country)!.location : true) 
                 .map((region) => (
                 <SelectItem key={region} value={region}>
                   {region}
