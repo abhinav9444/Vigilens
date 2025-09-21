@@ -4,19 +4,25 @@ import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 export default function NewsSkeleton() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
-      <header className="sticky top-0 z-10 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container flex h-16 items-center">
+      <header className="sticky top-0 z-30 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <div className="container flex h-auto min-h-16 flex-wrap items-center gap-y-4 py-3">
           <div className="mr-4 hidden md:flex">
-            <div className="mr-6 flex items-center space-x-2">
-              <Skeleton className="h-6 w-6" />
-              <Skeleton className="h-6 w-32" />
-            </div>
+             <Skeleton className="h-6 w-6 mr-2" />
+             <Skeleton className="h-6 w-48" />
           </div>
+
           <div className="flex flex-1 items-center justify-between space-x-2 md:justify-end">
             <div className="w-full flex-1 md:w-auto md:flex-none">
               <Skeleton className="h-10 w-full md:w-64" />
             </div>
+            <div className="hidden md:flex items-center space-x-2">
+              <Skeleton className="h-10 w-[150px]" />
+              <Skeleton className="h-10 w-[150px]" />
+            </div>
+          </div>
+           <div className="w-full flex-1 md:w-auto md:flex-none">
             <div className="flex items-center space-x-2">
+              <Skeleton className="h-10 w-[150px]" />
               <Skeleton className="h-10 w-[150px]" />
               <Skeleton className="h-10 w-[150px]" />
             </div>

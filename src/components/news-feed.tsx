@@ -30,9 +30,8 @@ export default function NewsFeed({
   const [visibleCount, setVisibleCount] = useState(ARTICLES_PER_PAGE);
 
   useEffect(() => {
-    // Simulate initial loading and prevent hydration mismatch
-    const timer = setTimeout(() => setIsClient(true), 500);
-    return () => clearTimeout(timer);
+    // Prevent hydration mismatch
+    setIsClient(true);
   }, []);
 
   const filteredArticles = useMemo(() => {
@@ -66,7 +65,8 @@ export default function NewsFeed({
           : true;
 
         return searchMatch && categoryMatch && sourceMatch && countryMatch && regionMatch && cityMatch;
-      });
+      })
+      .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
   }, [searchQuery, filters, initialArticles]);
 
   const visibleArticles = useMemo(() => {
@@ -99,16 +99,16 @@ export default function NewsFeed({
             </div>
           ) : (
             <div className="text-center py-16">
-              <h2 className="text-2xl font-semibold mb-2 font-headline">No Articles Found</h2>
+              <h2 className="text-2xl font-semibold mb-2 font-code">No Intel Found</h2>
               <p className="text-muted-foreground">
-                Try adjusting your search or filters.
+                Adjust search parameters or filters.
               </p>
             </div>
           )}
           {visibleCount < filteredArticles.length && (
             <div className="text-center mt-8">
               <Button onClick={() => setVisibleCount(visibleCount + ARTICLES_PER_PAGE)}>
-                Load More Articles
+                Load More Intel
               </Button>
             </div>
           )}
@@ -117,7 +117,7 @@ export default function NewsFeed({
       <footer className="py-6 md:px-8 md:py-0 border-t">
         <div className="container flex flex-col items-center justify-between gap-4 md:h-24 md:flex-row">
             <p className="text-balance text-center text-sm leading-loose text-muted-foreground md:text-left">
-                Built by NewsBeat Intel. The source code is not available.
+                For Official Use Only.
             </p>
         </div>
       </footer>

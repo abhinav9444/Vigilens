@@ -12,13 +12,8 @@ export const Icons = {
       strokeLinejoin="round"
       {...props}
     >
-      <path d="M2 17a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-2z" />
-      <path d="M12 15V5" />
-      <path d="m8 9 4-4 4 4" />
-      <path d="M3 3v2" />
-      <path d="M21 3v2" />
-      <path d="M7 3v2" />
-      <path d="M17 3v2" />
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+      <path d="m9 12 2 2 4-4" />
     </svg>
   ),
 };

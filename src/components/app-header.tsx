@@ -34,13 +34,16 @@ export default function AppHeader({
   regions,
 }: AppHeaderProps) {
   return (
-    <header className="sticky top-0 z-10 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-30 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-auto min-h-16 flex-wrap items-center gap-y-4 py-3">
         <div className="mr-4 hidden md:flex">
           <a href="/" className="mr-6 flex items-center space-x-2">
             <Icons.logo className="h-6 w-6 text-primary" />
-            <span className="hidden font-bold sm:inline-block font-headline">
-              NewsBeat Intel
+            <span className="hidden font-bold sm:inline-block font-code">
+              P.I.D.
+            </span>
+            <span className="hidden font-semibold sm:inline-block">
+              Police Intelligence Dashboard
             </span>
           </a>
         </div>
@@ -51,7 +54,7 @@ export default function AppHeader({
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 type="search"
-                placeholder="Search articles..."
+                placeholder="Search Intel..."
                 className="pl-9"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
