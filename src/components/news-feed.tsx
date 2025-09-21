@@ -35,43 +35,50 @@ export default function NewsFeed({
   }, []);
 
   const filteredArticles = useMemo(() => {
-    return initialArticles
-      .filter((article) => {
-        const searchMatch =
-          searchQuery.length < 2
-            ? true
-            : article.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-              article.content.toLowerCase().includes(searchQuery.toLowerCase()) ||
-              article.keywords.toLowerCase().includes(searchQuery.toLowerCase());
-        
-        const categoryMatch = filters.category
-          ? article.category === filters.category
-          : true;
-        
-        const sourceMatch = filters.source
-          ? article.source === filters.source
-          : true;
+    let articles = initialArticles;
 
-        const countryMatch = filters.country
-          ? article.location.country === filters.country
-          : true;
+    // Filter by category
+    if (filters.category) {
+      articles = articles.filter(article => article.category === filters.category);
+    }
+    // Filter by source
+    if (filters.source) {
+      articles = articles.filter(article => article.source === filters.source);
+    }
+    // Filter by location
+    if (filters.country) {
+      articles = articles.filter(article => article.location.country === filters.country);
+      if (filters.region) {
+        articles = articles.filter(article => article.location.region === filters.region);
+        if (filters.city) {
+          articles = articles.filter(article => article.location.city.toLowerCase().includes(filters.city.toLowerCase()));
+        }
+      }
+    }
+    
+    // Filter by search query
+    if (searchQuery.length > 1) {
+       articles = articles.filter(article =>
+        article.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        article.content.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        article.keywords.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+    }
 
-        const regionMatch = filters.region
-          ? article.location.region === filters.region
-          : true;
-        
-        const cityMatch = filters.city
-          ? article.location.city.toLowerCase().includes(filters.city.toLowerCase())
-          : true;
+    return articles.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
 
-        return searchMatch && categoryMatch && sourceMatch && countryMatch && regionMatch && cityMatch;
-      })
-      .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
   }, [searchQuery, filters, initialArticles]);
 
   const visibleArticles = useMemo(() => {
     return filteredArticles.slice(0, visibleCount);
   }, [filteredArticles, visibleCount]);
+  
+  const uniqueRegions = useMemo(() => {
+    if (!filters.country) return regions;
+    const countryArticles = initialArticles.filter(a => a.location.country === filters.country);
+    return [...new Set(countryArticles.map(a => a.location.region))].sort();
+  }, [filters.country, initialArticles, regions]);
+
 
   if (!isClient) {
     return <NewsSkeleton />;
@@ -87,7 +94,7 @@ export default function NewsFeed({
         categories={categories}
         sources={sources}
         countries={countries}
-        regions={regions}
+        regions={uniqueRegions}
       />
       <main className="flex-1">
         <div className="container py-8">
