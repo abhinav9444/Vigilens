@@ -1,6 +1,6 @@
 'use client';
 
-import { Search } from 'lucide-react';
+import { Search, MapPin } from 'lucide-react';
 import { Icons } from '@/components/icons';
 import { Input } from '@/components/ui/input';
 import {
@@ -15,10 +15,12 @@ import type { Dispatch, SetStateAction } from 'react';
 type AppHeaderProps = {
   searchQuery: string;
   setSearchQuery: Dispatch<SetStateAction<string>>;
-  filters: { category: string; source: string };
-  setFilters: Dispatch<SetStateAction<{ category: string; source: string }>>;
+  filters: { category: string; source: string; country: string; region: string; city: string };
+  setFilters: Dispatch<SetStateAction<{ category: string; source: string; country: string; region: string; city: string }>>;
   categories: string[];
   sources: string[];
+  countries: string[];
+  regions: string[];
 };
 
 export default function AppHeader({
@@ -28,10 +30,12 @@ export default function AppHeader({
   setFilters,
   categories,
   sources,
+  countries,
+  regions,
 }: AppHeaderProps) {
   return (
     <header className="sticky top-0 z-10 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-16 items-center">
+      <div className="container flex h-auto min-h-16 flex-wrap items-center gap-y-4 py-3">
         <div className="mr-4 hidden md:flex">
           <a href="/" className="mr-6 flex items-center space-x-2">
             <Icons.logo className="h-6 w-6 text-primary" />
@@ -91,6 +95,56 @@ export default function AppHeader({
                 ))}
               </SelectContent>
             </Select>
+          </div>
+        </div>
+        <div className="w-full flex-1 md:w-auto md:flex-none">
+          <div className="flex items-center space-x-2">
+            <Select
+              value={filters.country}
+              onValueChange={(value) =>
+                setFilters((prev) => ({ ...prev, country: value === 'all' ? '' : value }))
+              }
+            >
+              <SelectTrigger className="w-[150px]">
+                <SelectValue placeholder="Country" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Countries</SelectItem>
+                {countries.map((country) => (
+                  <SelectItem key={country} value={country}>
+                    {country}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Select
+              value={filters.region}
+              onValueChange={(value) =>
+                setFilters((prev) => ({ ...prev, region: value === 'all' ? '' : value }))
+              }
+            >
+              <SelectTrigger className="w-[150px]">
+                <SelectValue placeholder="State/Region" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Regions</SelectItem>
+                {regions.map((region) => (
+                  <SelectItem key={region} value={region}>
+                    {region}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <div className="relative">
+              <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Input
+                type="text"
+                placeholder="City..."
+                className="pl-9 w-[150px]"
+                value={filters.city}
+                onChange={(e) => setFilters((prev) => ({ ...prev, city: e.target.value }))}
+              />
+            </div>
           </div>
         </div>
       </div>

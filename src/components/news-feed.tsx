@@ -11,6 +11,8 @@ type NewsFeedProps = {
   initialArticles: NewsArticle[];
   categories: string[];
   sources: string[];
+  countries: string[];
+  regions: string[];
 };
 
 const ARTICLES_PER_PAGE = 9;
@@ -19,10 +21,12 @@ export default function NewsFeed({
   initialArticles,
   categories,
   sources,
+  countries,
+  regions,
 }: NewsFeedProps) {
   const [isClient, setIsClient] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [filters, setFilters] = useState({ category: '', source: '' });
+  const [filters, setFilters] = useState({ category: '', source: '', country: '', region: '', city: '' });
   const [visibleCount, setVisibleCount] = useState(ARTICLES_PER_PAGE);
 
   useEffect(() => {
@@ -49,7 +53,19 @@ export default function NewsFeed({
           ? article.source === filters.source
           : true;
 
-        return searchMatch && categoryMatch && sourceMatch;
+        const countryMatch = filters.country
+          ? article.location.country === filters.country
+          : true;
+
+        const regionMatch = filters.region
+          ? article.location.region === filters.region
+          : true;
+        
+        const cityMatch = filters.city
+          ? article.location.city.toLowerCase().includes(filters.city.toLowerCase())
+          : true;
+
+        return searchMatch && categoryMatch && sourceMatch && countryMatch && regionMatch && cityMatch;
       });
   }, [searchQuery, filters, initialArticles]);
 
@@ -70,6 +86,8 @@ export default function NewsFeed({
         setFilters={setFilters}
         categories={categories}
         sources={sources}
+        countries={countries}
+        regions={regions}
       />
       <main className="flex-1">
         <div className="container py-8">
