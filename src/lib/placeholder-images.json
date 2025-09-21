@@ -1,3 +1,76 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "tech-summit-1",
+      "description": "Keynote speaker at a tech summit.",
+      "imageUrl": "https://picsum.photos/seed/1/600/400",
+      "imageHint": "technology conference"
+    },
+    {
+      "id": "market-rally-2",
+      "description": "Stock market data on a screen.",
+      "imageUrl": "https://picsum.photos/seed/2/600/400",
+      "imageHint": "stock market"
+    },
+    {
+      "id": "health-breakthrough-3",
+      "description": "Scientist in a laboratory.",
+      "imageUrl": "https://picsum.photos/seed/3/600/400",
+      "imageHint": "science laboratory"
+    },
+    {
+      "id": "climate-protest-4",
+      "description": "Large crowd at a climate change protest.",
+      "imageUrl": "https://picsum.photos/seed/4/600/400",
+      "imageHint": "climate protest"
+    },
+    {
+      "id": "sports-championship-5",
+      "description": "Soccer stadium during a match.",
+      "imageUrl": "https://picsum.photos/seed/5/600/400",
+      "imageHint": "soccer stadium"
+    },
+    {
+      "id": "political-debate-6",
+      "description": "Two politicians debating on a stage.",
+      "imageUrl": "https://picsum.photos/seed/6/600/400",
+      "imageHint": "political debate"
+    },
+    {
+      "id": "space-launch-7",
+      "description": "Rocket launching into space.",
+      "imageUrl": "https://picsum.photos/seed/7/600/400",
+      "imageHint": "rocket launch"
+    },
+    {
+      "id": "art-exhibit-8",
+      "description": "Modern art gallery exhibition.",
+      "imageUrl": "https://picsum.photos/seed/8/600/400",
+      "imageHint": "art gallery"
+    },
+    {
+      "id": "disaster-relief-9",
+      "description": "Emergency workers providing disaster relief.",
+      "imageUrl": "https://picsum.photos/seed/9/600/400",
+      "imageHint": "disaster relief"
+    },
+    {
+      "id": "cyber-security-10",
+      "description": "Abstract representation of digital data and security.",
+      "imageUrl": "https://picsum.photos/seed/10/600/400",
+      "imageHint": "cyber security"
+    },
+    {
+      "id": "urban-development-11",
+      "description": "Construction site in a bustling city.",
+      "imageUrl": "https://picsum.photos/seed/11/600/400",
+      "imageHint": "city construction"
+    },
+    {
+      "id": "wildfire-california-12",
+      "description": "Helicopter fighting a wildfire.",
+      "imageUrl": "https://picsum.photos/seed/12/600/400",
+      "imageHint": "wildfire california"
+    }
+  ]
 }

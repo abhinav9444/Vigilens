@@ -1,3 +1,16 @@
-export default function Home() {
-  return <></>;
+import { newsArticles, NewsArticle } from '@/lib/news-data';
+import NewsFeed from '@/components/news-feed';
+
+export default async function Home() {
+  const articles: NewsArticle[] = newsArticles;
+  const categories = [...new Set(articles.map((a) => a.category))].sort();
+  const sources = [...new Set(articles.map((a) => a.source))].sort();
+
+  return (
+    <NewsFeed
+      initialArticles={articles}
+      categories={categories}
+      sources={sources}
+    />
+  );
 }

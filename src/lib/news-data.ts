@@ -1,0 +1,178 @@
+export type NewsArticle = {
+  id: string;
+  title: string;
+  content: string;
+  source: string;
+  author: string;
+  timestamp: string;
+  category: 'Technology' | 'Business' | 'Health' | 'Politics' | 'Sports' | 'Science' | 'World' | 'Entertainment' | 'Environment';
+  keywords: string;
+  location: {
+    city: string;
+    country: string;
+    region: string;
+    lat: number;
+    lon: number;
+  };
+  imageUrl: string;
+  imageHint: string;
+};
+
+export const newsArticles: NewsArticle[] = [
+  {
+    id: '1',
+    title: 'Global Tech Summit 2024 Unveils AI Innovations',
+    content: 'The Global Tech Summit 2024 concluded today, showcasing groundbreaking advancements in artificial intelligence. Industry leaders presented new models that promise to revolutionize everything from healthcare to autonomous driving. The summit highlighted the importance of ethical considerations in AI development.',
+    source: 'Tech Chronicle',
+    author: 'Jane Doe',
+    timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+    category: 'Technology',
+    keywords: 'AI, Tech Summit, Innovation, Machine Learning',
+    location: { city: 'San Francisco', country: 'USA', region: 'California', lat: 37.7749, lon: -122.4194 },
+    imageUrl: 'https://picsum.photos/seed/1/600/400',
+    imageHint: 'technology conference',
+  },
+  {
+    id: '2',
+    title: 'Stock Markets Rally on Positive Economic Outlook',
+    content: 'Major stock indices saw a significant surge this week, fueled by a positive economic outlook and strong corporate earnings reports. Investors are showing renewed confidence, with the tech and energy sectors leading the gains. Analysts predict a bullish trend for the rest of the quarter.',
+    source: 'Financial Times',
+    author: 'John Smith',
+    timestamp: new Date(Date.now() - 5 * 60 * 60 * 1000).toISOString(),
+    category: 'Business',
+    keywords: 'Stock Market, Economy, Investing, Finance',
+    location: { city: 'New York', country: 'USA', region: 'New York', lat: 40.7128, lon: -74.0060 },
+    imageUrl: 'https://picsum.photos/seed/2/600/400',
+    imageHint: 'stock market',
+  },
+  {
+    id: '3',
+    title: 'New Cancer Treatment Shows Promising Results in Clinical Trials',
+    content: 'A new immunotherapy drug has shown unprecedented success in Phase III clinical trials for treating advanced-stage lung cancer. The study, published in the New England Journal of Medicine, indicates a 50% increase in survival rates compared to traditional chemotherapy.',
+    source: 'Science Daily',
+    author: 'Dr. Emily Carter',
+    timestamp: new Date(Date.now() - 10 * 60 * 60 * 1000).toISOString(),
+    category: 'Health',
+    keywords: 'Cancer, Healthcare, Clinical Trial, Medicine',
+    location: { city: 'Boston', country: 'USA', region: 'Massachusetts', lat: 42.3601, lon: -71.0589 },
+    imageUrl: 'https://picsum.photos/seed/3/600/400',
+    imageHint: 'science laboratory',
+  },
+  {
+    id: '4',
+    title: 'Thousands March in Global Climate Protests',
+    content: 'Cities around the world saw massive turnouts for the Global Climate Strike. Protesters are demanding immediate and decisive action from governments to combat climate change. The demonstrations aim to put pressure on leaders ahead of the upcoming international climate summit.',
+    source: 'The Guardian',
+    author: 'Mark Green',
+    timestamp: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+    category: 'Environment',
+    keywords: 'Climate Change, Protest, Environment, Activism',
+    location: { city: 'Berlin', country: 'Germany', region: 'Berlin', lat: 52.5200, lon: 13.4050 },
+    imageUrl: 'https://picsum.photos/seed/4/600/400',
+    imageHint: 'climate protest',
+  },
+  {
+    id: '5',
+    title: 'Underdogs Clinch National Soccer Championship in Stunning Upset',
+    content: 'In a thrilling final, the Northwood FC defeated the reigning champions, the Southern Giants, in a 3-2 victory. The match, decided in the final minutes of extra time, has been hailed as one of the greatest upsets in the history of the sport.',
+    source: 'ESPN',
+    author: 'Luis Hernandez',
+    timestamp: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+    category: 'Sports',
+    keywords: 'Soccer, Championship, Sports, Upset',
+    location: { city: 'London', country: 'UK', region: 'England', lat: 51.5072, lon: -0.1276 },
+    imageUrl: 'https://picsum.photos/seed/5/600/400',
+    imageHint: 'soccer stadium',
+  },
+  {
+    id: '6',
+    title: 'Leaders Clash in Heated Presidential Debate',
+    content: 'The final presidential debate saw candidates clash over key issues including the economy, healthcare, and foreign policy. The event was marked by sharp exchanges and attempts by both sides to sway undecided voters in the run-up to the election.',
+    source: 'CNN',
+    author: 'Anderson Cooper',
+    timestamp: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+    category: 'Politics',
+    keywords: 'Politics, Election, Debate, President',
+    location: { city: 'Washington D.C.', country: 'USA', region: 'D.C.', lat: 38.9072, lon: -77.0369 },
+    imageUrl: 'https://picsum.photos/seed/6/600/400',
+    imageHint: 'political debate',
+  },
+  {
+    id: '7',
+    title: 'SpaceX Launches Starship for First Orbital Test Flight',
+    content: 'SpaceX successfully launched its next-generation Starship rocket for its first orbital test flight. The mission is a critical step in the company\'s ambitious plan to enable human colonization of Mars. The uncrewed flight will test the vehicle\'s heat shield and reentry capabilities.',
+    source: 'Reuters',
+    author: 'Joey Roulette',
+    timestamp: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000).toISOString(),
+    category: 'Science',
+    keywords: 'Space, SpaceX, Rocket, Mars',
+    location: { city: 'Boca Chica', country: 'USA', region: 'Texas', lat: 25.9972, lon: -97.1558 },
+    imageUrl: 'https://picsum.photos/seed/7/600/400',
+    imageHint: 'rocket launch',
+  },
+  {
+    id: '8',
+    title: 'New "Visions" Exhibit Opens at Modern Art Museum',
+    content: 'The Museum of Modern Art has unveiled its latest exhibition, "Visions of the Future". The collection features works from a diverse group of contemporary artists exploring themes of technology, society, and identity through various media, including digital art and interactive installations.',
+    source: 'ArtNet News',
+    author: 'Sarah Cascone',
+    timestamp: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+    category: 'Entertainment',
+    keywords: 'Art, Museum, Exhibition, Culture',
+    location: { city: 'Paris', country: 'France', region: 'Île-de-France', lat: 48.8566, lon: 2.3522 },
+    imageUrl: 'https://picsum.photos/seed/8/600/400',
+    imageHint: 'art gallery',
+  },
+  {
+    id: '9',
+    title: 'International Aid Rushes to Earthquake-Hit Region',
+    content: 'Following a devastating 7.8 magnitude earthquake, international aid organizations are scrambling to provide relief to the affected region. Rescue teams are working around the clock to find survivors, while supplies of food, water, and medicine are being airlifted to remote areas.',
+    source: 'BBC News',
+    author: 'Yalda Hakim',
+    timestamp: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000).toISOString(),
+    category: 'World',
+    keywords: 'Earthquake, Disaster, Humanitarian Aid, World',
+    location: { city: 'Kathmandu', country: 'Nepal', region: 'Bagmati', lat: 27.7172, lon: 85.3240 },
+    imageUrl: 'https://picsum.photos/seed/9/600/400',
+    imageHint: 'disaster relief',
+  },
+  {
+    id: '10',
+    title: 'Major Corporations Targeted in Sophisticated Cyberattack',
+    content: 'A coordinated cyberattack has targeted several Fortune 500 companies, leading to significant data breaches. Cybersecurity experts believe a state-sponsored group is behind the attack, which exploited a zero-day vulnerability in widely used software. The full extent of the damage is still being assessed.',
+    source: 'Wired',
+    author: 'Andy Greenberg',
+    timestamp: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
+    category: 'Technology',
+    keywords: 'Cybersecurity, Hacking, Data Breach, Technology',
+    location: { city: 'Global', country: 'N/A', region: 'N/A', lat: 0, lon: 0 },
+    imageUrl: 'https://picsum.photos/seed/10/600/400',
+    imageHint: 'cyber security',
+  },
+  {
+    id: '11',
+    title: 'City Announces Ambitious New Urban Redevelopment Plan',
+    content: 'The mayor of Metropolis has announced a multi-billion dollar plan to redevelop the city\'s waterfront. The project includes new public parks, affordable housing units, and a state-of-the-art light rail system, aiming to revitalize the area and create thousands of jobs.',
+    source: 'Metropolis Gazette',
+    author: 'Lois Lane',
+    timestamp: new Date(Date.now() - 8 * 24 * 60 * 60 * 1000).toISOString(),
+    category: 'Politics',
+    keywords: 'Urban Development, Politics, City, Infrastructure',
+    location: { city: 'Tokyo', country: 'Japan', region: 'Kanto', lat: 35.6895, lon: 139.6917 },
+    imageUrl: 'https://picsum.photos/seed/11/600/400',
+    imageHint: 'city construction',
+  },
+  {
+    id: '12',
+    title: 'Wildfires Rage Across California, Forcing Evacuations',
+    content: 'Fast-moving wildfires, exacerbated by strong winds and dry conditions, are burning across Southern California. Tens of thousands of residents have been forced to evacuate their homes. Firefighters are battling the blazes, but containment remains low.',
+    source: 'LA Times',
+    author: 'Alex Wigglesworth',
+    timestamp: new Date(Date.now() - 9 * 24 * 60 * 60 * 1000).toISOString(),
+    category: 'Environment',
+    keywords: 'Wildfire, California, Evacuation, Environment',
+    location: { city: 'Los Angeles', country: 'USA', region: 'California', lat: 34.0522, lon: -118.2437 },
+    imageUrl: 'https://picsum.photos/seed/12/600/400',
+    imageHint: 'wildfire california',
+  },
+];
